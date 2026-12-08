@@ -169,9 +169,9 @@ export function groupShoes(rows: RawShoe[]): {
             });
         }
 
-        // ── Add view (deduplicate by view label) ─────────────────────────────────
+        // ── Add view (admin uploads can have multiple generic product images) ───
         const entry = colMap.get(colourKey)!;
-        const dupView = entry.views.some(v => v.view === view);
+        const dupView = view !== "PRODUCT IMAGE" && entry.views.some(v => v.view === view);
         if (!dupView) {
             entry.views.push({ id: String(row.id), view, imageUrl: row.image_url });
         }

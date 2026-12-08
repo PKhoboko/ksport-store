@@ -4,6 +4,7 @@
 import { supabase } from '@/lib/superbase';
 import ShoeCard from '@/components/ShoeCard';
 import { groupShoes } from '@/lib/Groupshoes';
+import { withProductImageUrls } from '@/lib/product-images';
 
 export const revalidate = 0;
 
@@ -15,7 +16,7 @@ export default async function ShopPage() {
 
     if (error) console.error('Supabase error:', error.message);
 
-    const { groups } = groupShoes(shoes ?? []);
+    const { groups } = groupShoes(withProductImageUrls(shoes ?? []));
     const totalColourways = groups.reduce((acc, g) => acc + g.variants.length, 0);
 
     return (

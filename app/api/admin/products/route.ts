@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { hasAdminSession } from "@/lib/admin-auth";
+import { withProductImageUrls } from "@/lib/product-images";
 
 const BUCKET = "shoe-images";
 
@@ -39,7 +40,7 @@ export async function GET(request: NextRequest) {
         .order("created_at", { ascending: false });
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    return NextResponse.json({ products: data ?? [] });
+    return NextResponse.json({ products: withProductImageUrls(data ?? []) });
 }
 
 export async function POST(request: NextRequest) {

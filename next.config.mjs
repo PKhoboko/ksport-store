@@ -1,33 +1,18 @@
 /** @type {import('next').NextConfig} */
-/*const nextConfig = {
-  reactStrictMode: true,
-  images: {
-    domains: [
-      'https://aiyjbushevyvlnwyegzz.supabase.co',
-    ],
-  },
-  experimental: {
-    serverActions: true,
-  },
-};
+const supabaseUrl = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://aiyjbushevyvlnwyegzz.supabase.co');
 
-export default nextConfig;*/
-
-/** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'raw.githubusercontent.com',
-        port: '',
         pathname: '/**',
       },
-      // Keep your Supabase one here as well if you are using it
       {
-        protocol: 'https',
-        hostname: 'https://aiyjbushevyvlnwyegzz.supabase.co',
-        port: '',
+        protocol: supabaseUrl.protocol.slice(0, -1),
+        hostname: supabaseUrl.hostname,
+        port: supabaseUrl.port,
         pathname: '/storage/v1/object/public/**',
       },
     ],

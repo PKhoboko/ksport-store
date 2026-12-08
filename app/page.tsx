@@ -5,6 +5,7 @@ import { supabase } from '@/lib/superbase';
 import ShoeCard from '@/components/ShoeCard';
 import HeroSlider from '@/components/HeroSlider';
 import { groupShoes } from '@/lib/Groupshoes';
+import { withProductImageUrls } from '@/lib/product-images';
 
 export const revalidate = 0;
 
@@ -16,7 +17,7 @@ export default async function Home() {
 
     if (error) console.error('Supabase error:', error.message);
 
-    const allShoes = shoes ?? [];
+    const allShoes = withProductImageUrls(shoes ?? []);
     const { groups, heroImages } = groupShoes(allShoes);
 
     const modelImages = groups
